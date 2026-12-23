@@ -32,3 +32,17 @@ const u=await viewer()
 requireThat(u,'Sign in again.')
 return studio(action,f,u)
 }
+import {save,toggle} from '../../../lib/catalog'
+async function studio(action,f,u){
+switch(action){
+case 'logout':await logout();return {url:'/'}
+case 'save':await save(f,u);break
+case 'toggle':toggle(f.get('id'),u);break
+case 'profile':profile(f,u);return {url:'/studio/settings?saved=1'}
+case 'billing':return {url:await billing(u)}
+case 'assist':limit('ai:'+u.id,10);return assist(f)
+default:throw new Invalid('Unknown action')
+}
+return {url:'/studio'}
+}
+import {assist} from '../../../lib/assist'
