@@ -98,3 +98,19 @@ header{min-height:74px}
 header>div.row{gap:14px}
 header .btn{padding:12px 16px}
 }
+@media(max-width:600px){
+.brand{font-size:27px}.brand svg{width:27px}
+header .btn svg{display:none}
+header{font-size:14px}
+.studio header{flex-wrap:wrap;padding:16px 0}
+.studio nav{order:3;width:100%}
+.filters{grid-template-columns:1fr auto}
+.example{height:95vw}
+.scene{transform:translate(-50%,-50%) scale(calc(100vw / 650px))}
+.panel{padding:16px}
+.actions{font-size:14px;flex-wrap:wrap}
+.actions .btn{padding:15px}
+.studio .btn{font-size:14px;padding:14px}
+.pitch p{font-size:16px}
+.home .wrap{width:91%}
+}
