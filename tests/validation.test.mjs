@@ -1,0 +1,8 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {cents,email,handle,field} from '../lib/validation.js'
+test('USD and free',()=>{
+assert.equal(cents('0'),0)
+assert.equal(cents('19.99'),1999)
+for(const v of ['-2','0.49','1.001','NaN','1e5'])assert.throws(()=>cents(v))
+})
