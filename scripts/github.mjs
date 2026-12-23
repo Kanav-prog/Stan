@@ -16,3 +16,6 @@ if(git('rev-list','--count',remote,'--not','HEAD')!=='0'){
 check(git('ls-tree','-r','--name-only',remote)==='README.md'&&git('show',remote+':README.md').trim()==='# Stan','Remote has other changes. Merge manually before publishing.')
 git('-c','user.name=Sprig Builder','-c','user.email=builder@sprig.invalid','merge','--allow-unrelated-histories','--no-edit','-X','ours',remote,'-m','Preserve the original Stan repository and add the Sprig MVP')
 }
+git('push','-u','origin','main')
+check(git('ls-remote','origin','refs/heads/main').split(/\s/)[0]===git('rev-parse','HEAD'),'Could not verify remote main.')
+console.log('Verified',git('rev-list','--count','HEAD'),'commits at',target)
