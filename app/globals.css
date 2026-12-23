@@ -8,3 +8,12 @@ button,a{cursor:pointer;font-weight:650}
 button:disabled{opacity:.5;cursor:wait}
 a:hover,button:hover{opacity:.8}
 :focus-visible{outline:3px solid #459961;outline-offset:4px}
+.wrap{width:min(1160px,89%);margin:auto}
+.row,.brand,.btn,.secondary,.actions,.tag,.pitch small,.item,.sale{display:flex;align-items:center;gap:16px}
+.row{justify-content:space-between}
+.brand{display:inline-flex;gap:6px;font-size:34px;letter-spacing:-2px}
+.stack{display:flex;flex-direction:column;gap:20px}
+footer{text-align:center;padding:42px 0}
+header{min-height:94px;font-size:15px}
+header nav.row{gap:38px}
+header>div.row{gap:27px}
