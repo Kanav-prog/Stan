@@ -50,3 +50,9 @@ stripe listen --forward-to localhost:3000/api/webhook
 Copy the listener signing secret into .env.local and restart. Test both product checkout and the Settings upgrade with Stripe test payment details. Check that unpaid orders remain inaccessible. A completed checkout returns to a receipt. Subscription changes reconcile against Stripe's active subscriptions.
 
 For a hosted sandbox register https://YOUR-DOMAIN/api/webhook and set its own signing secret. Subscribe to checkout.session.completed, checkout.session.async_payment_succeeded, customer.subscription.created, customer.subscription.updated and customer.subscription.deleted.
+
+## Verify and publish
+
+Run `npm test` and `npm run build`. For a production-mode smoke test run `npm start` after building. Tests use temporary storage and mocked provider data.
+
+The packaged Git history was assembled in small implementation commits under a builder identity. To publish to Kanav-prog/Stan, sign in to Git for Windows using Git Credential Manager or run `gh auth login` and `gh auth setup-git`. From the extracted project run `npm run github`. The script checks main, origin and at least 150 commits. It merges the existing # Stan README-only starter, pushes without force and compares both tips. If the remote has other work it stops for review. Run `git rev-list --count HEAD` to check the count.
