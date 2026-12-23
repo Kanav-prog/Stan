@@ -1,13 +1,15 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 export default function Form({ action, children, className = 'stack' }) {
+  const [ready, enable] = useState(false)
+  useEffect(() => enable(true), [])
   const [busy, set] = useState(false),
     [error, fail] = useState('')
   return (
     <form
       method="post"
       encType="multipart/form-data"
-      action={"/api/" + action}
+      action={'/api/' + action}
       className={className}
       onSubmit={async (e) => {
         e.preventDefault()
@@ -26,7 +28,7 @@ export default function Form({ action, children, className = 'stack' }) {
         }
       }}
     >
-      <fieldset disabled={busy} className="contents">
+      <fieldset disabled={!ready || busy} className="contents">
         {children}
       </fieldset>
       {busy && <small role="status">Working…</small>}
