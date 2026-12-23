@@ -128,3 +128,9 @@ const result=await assist(form({title:'Product'}))
 assert.equal(result.copy,'A short draft')
 delete process.env.OPENAI_API_KEY
 })
+const {limit}=await import('../lib/rate.js')
+test('rate limits',()=>{
+limit('a',1)
+assert.throws(()=>limit('a',1))
+limit('b',1)
+})
