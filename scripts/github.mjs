@@ -10,3 +10,9 @@ check(!git('status','--porcelain'),'Commit or set aside changes first.')
 check(+git('rev-list','--count','HEAD')>=150,'Missing project history.')
 if(!git('remote').split('\n').includes('origin'))git('remote','add','origin',target)
 check(git('remote','get-url','origin')===target&&git('remote','get-url','--push','origin')===target,'Unexpected origin. Check the repository URL.')
+git('fetch','origin','main')
+const remote=git('rev-parse','FETCH_HEAD')
+if(git('rev-list','--count',remote,'--not','HEAD')!=='0'){
+check(git('ls-tree','-r','--name-only',remote)==='README.md'&&git('show',remote+':README.md').trim()==='# Stan','Remote has other changes. Merge manually before publishing.')
+git('-c','user.name=Sprig Builder','-c','user.email=builder@sprig.invalid','merge','--allow-unrelated-histories','--no-edit','-X','ours',remote,'-m','Preserve the original Stan repository and add the Sprig MVP')
+}
