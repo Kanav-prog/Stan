@@ -68,3 +68,10 @@ header>div.row{gap:27px}
 .sample:target{display:block}
 .sample .panel{max-width:460px;margin:auto}
 .home .sample h2{margin:0;font-size:34px}
+.studio .wrap{max-width:880px}
+.center{min-height:100svh;display:grid;place-items:center;padding:20px;background:#edf5e6}
+.center .panel{width:min(460px,100%);padding:clamp(20px,5vw,38px)}
+.panel{min-width:0;border-radius:22px;background:white;border:1px solid var(--border);padding:24px;overflow-wrap:anywhere}
+.studio .panel>*{min-width:0}
+.error{color:#ab3022}
+.notice{padding:12px;border-radius:10px;background:#fef2c7}
