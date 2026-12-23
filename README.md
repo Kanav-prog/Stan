@@ -69,3 +69,7 @@ docker logs sprig
 ```
 
 Proxy HTTPS to 127.0.0.1:3000 with a 9 MB request cap. Keep the webhook reachable, forward the original Origin header and restrict access to test users. Check persistence across container restarts. Stop the container for a consistent volume backup and test restores. A temporary serverless filesystem loses sales and files. Move files to private object storage and use a shared database before scaling out.
+
+## Limits before real commerce
+
+All paid orders belong to one Stripe test account. There are no seller payouts, taxes, refunds, email delivery, password resets or email verification. Live Stripe keys are rejected. Add connected seller onboarding and payouts, subscription audit and duplicate checkout protection, email verification, recovery, file scanning, retention rules, abuse limits and monitoring before real sales. Receipt URLs are bearer credentials. Keep them out of logs. Old file revisions are retained on disk. The landing page shows fictional sample sales.
