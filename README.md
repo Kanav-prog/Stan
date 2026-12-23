@@ -20,3 +20,20 @@ Open http://127.0.0.1:3000. This command uses data/demo, runs on loopback and si
 3. Open that link in a private browser window on the same machine. Choose the product, enter a test email, simulate checkout and download. Save the private receipt URL. It expires after seven days. The app sends no email.
 4. In Orders, filter by Paid and search for the email. Replacing the product file leaves prior purchases intact.
 5. Publish three listings. A fourth requires Pro. In Settings, try the simulated upgrade and change the display name and bio.
+
+## Configured mode
+
+Copy .env.example to .env.local with `Copy-Item .env.example .env.local` in PowerShell or `cp .env.example .env.local` on macOS/Linux. Set LOCAL_DEMO=false and start with `npm run dev`. Open http://localhost:3000. Restart after any environment change.
+
+| Variable | Use |
+| --- | --- |
+| APP_URL | Exact public origin including scheme and port. Must match browser Origin. |
+| LOCAL_DEMO | Only true for local simulations. Keep false for Stripe and deployment. |
+| DATA_DIR | Persistent private directory for SQLite and uploaded files. Defaults to ./data. |
+| OPENAI_API_KEY | Optional server key for product copy. Only titles and notes go to the provider. |
+| OPENAI_MODEL | Defaults to gpt-4.1-mini. A missing key or failed response uses a labeled local template. |
+| STRIPE_SECRET_KEY | Test secret beginning sk_test_. |
+| STRIPE_PRO_PRICE_ID | Recurring USD $9 monthly price ID in the same Stripe sandbox. |
+| STRIPE_WEBHOOK_SECRET | Signing secret for the webhook endpoint or current CLI listener. |
+
+Keep credentials outside Git. Use separate storage for simulated and Stripe orders.
