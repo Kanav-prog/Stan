@@ -5,6 +5,9 @@ export default function Form({ action, children, className = 'stack' }) {
     [error, fail] = useState('')
   return (
     <form
+      method="post"
+      encType="multipart/form-data"
+      action={"/api/" + action}
       className={className}
       onSubmit={async (e) => {
         e.preventDefault()
