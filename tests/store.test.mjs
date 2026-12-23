@@ -19,3 +19,12 @@ function user(id,pro=0){
 run('INSERT INTO users(id,name,slug,pro) VALUES(?,?,?,?)',id,id,id,pro)
 return {id,pro}
 }
+const {register,authenticate}=await import('../lib/accounts.js')
+test('register and login',async()=>{
+const f=form({name:'Alex',email:'alex@example.net',handle:'alex',password:'samplePass123'})
+const id=await register(f)
+assert.equal(await authenticate(f),id)
+await assert.rejects(register(f),/already/)
+f.set('password','anotherPassword')
+await assert.rejects(authenticate(f),/Incorrect/)
+})
