@@ -81,3 +81,16 @@ assert.equal(complete(p.key,null),0)
 run('UPDATE orders SET paid=1 WHERE id=?',p.key)
 assert.equal(receipt(p.key),undefined)
 })
+const {fulfill,buy,stripe}=await import('../lib/pay.js')
+test('checkout binding',async()=>{
+const u=user('stripe'),id=await create(u)
+const p=order(id,'test@example.org')
+run("UPDATE orders SET checkout='cs_test' WHERE id=?",p.key)
+const s={id:'cs_test',mode:'payment',payment_status:'paid',currency:'usd',metadata:{order:p.key},amount_total:1000}
+for(const bad of [{currency:'eur'},{payment_status:'unpaid'},{amount_total:1},{metadata:{}},{id:'wrong'}]){
+fulfill({...s,...bad})
+assert.equal(receipt(p.key),undefined)
+}
+fulfill(s)
+assert.ok(receipt(p.key))
+})
