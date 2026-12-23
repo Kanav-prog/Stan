@@ -8,3 +8,4 @@ export function Hero(){return <section className="hero wrap"><div className="pit
 <p>Sell digital products from one beautiful link in your bio. Set up your store in minutes and start earning.</p>
 <div className="actions"><a className="btn" href="/register">Start for free <ArrowRight size={20}/></a><a className="under" href="#example">See an example</a></div>
 <small><Check size={16}/> No credit card required</small></div><Example/></section>}
+export function Steps(){return <section id="how"><div className="wrap"><h2>From file to first sale</h2><div className="grid md:grid-cols-3 gap-8">{[[FileUp,'Upload your product','Add your file, choose a cover and set your price.'],[Link2,'Share one link','Put your storefront in your bio or send it directly.'],[Wallet,'Deliver instantly','Buyers get a private download after checkout.']].map(([Icon,title,copy])=><article key={title}><Icon/><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>}
