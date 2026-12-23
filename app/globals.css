@@ -75,3 +75,8 @@ header>div.row{gap:27px}
 .studio .panel>*{min-width:0}
 .error{color:#ab3022}
 .notice{padding:12px;border-radius:10px;background:#fef2c7}
+label,legend{font-size:15px;font-weight:600}
+input:not([type=radio]),textarea,select{display:block;font-size:16px;background:white;border:1px solid #cddacf;border-radius:12px;margin-top:6px;padding:12px;width:100%;font-weight:400;min-width:0}
+input::file-selector-button{color:#278656;font-weight:bold;margin-right:12px;cursor:pointer}
+.filters{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:12px}
+.filters input:not([type=radio]),.filters select{margin:0}
