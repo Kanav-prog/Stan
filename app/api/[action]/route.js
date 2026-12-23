@@ -13,3 +13,22 @@ console.error('Request failed',e.name,e.code)
 return Response.json({error:'Request failed. Check your configuration and retry.'},{status:500})
 }
 }
+import {register,authenticate,profile} from '../../../lib/accounts'
+import {login,logout,viewer} from '../../../lib/auth'
+import {buy,billing} from '../../../lib/pay'
+import {order} from '../../../lib/orders'
+async function perform(action,f){
+if(action==='register'||action==='login'){
+limit('auth:'+field(f,'email',254).toLowerCase(),10)
+await login(await (action==='login'?authenticate:register)(f))
+return {url:'/studio'}
+}
+if(action==='buy'){
+const address=email(field(f,'email',254))
+limit('buy:'+address,25)
+return {url:await buy(order(f.get('id'),address))}
+}
+const u=await viewer()
+requireThat(u,'Sign in again.')
+return studio(action,f,u)
+}
