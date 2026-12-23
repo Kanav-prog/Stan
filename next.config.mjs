@@ -1,1 +1,5 @@
-export default {devIndicators:false,serverExternalPackages:['stripe'],experimental:{cpus:2}}
+export default {
+  devIndicators: false,
+  serverExternalPackages: ['stripe'],
+  experimental: { cpus: 2 },
+}
