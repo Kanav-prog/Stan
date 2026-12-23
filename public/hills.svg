@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fcc890"/><stop offset="1" stop-color="#fff0ab"/></linearGradient>
+<path id="tree" d="M0 0l-8 31h3l-9 28h6l-12 33h40L8 59h6L5 31h3z"/></defs>
+<path fill="url(#sky)" d="M0 0h600v240H0z"/><circle cx="393" cy="90" r="52" fill="#ffface"/>
+<path fill="#ef9865" d="M0 86L90 42l150 84 54-23 41 19 84-24 74 54L600 52v188H0"/>
+<path fill="#b97353" d="M0 100L121 69l36 17 40-7 118 70 77-12 120-52 88 18v137H0"/>
+<path fill="#698061" d="M0 44l170 91 98 31 56 29 119-55 62-14 95-76v190H0"/>
+<path fill="#355f4e" d="M0 91q101 23 210 87t204-2l186-60v124H0"/>
+<g fill="#173e35"><path d="M0 130l92 22 205 88H0M600 120L340 240h260"/>
+<use href="#tree" x="40" y="68"/><use href="#tree" x="75" y="100"/><use href="#tree" x="103" y="119"/><use href="#tree" x="151" y="140"/><use href="#tree" x="580" y="44"/><use href="#tree" x="550" y="90"/><use href="#tree" x="510" y="110"/><use href="#tree" x="486" y="127"/><use href="#tree" x="432" y="148"/></g>
+<path stroke="#603e34" stroke-width="3" fill="none" d="M223 43q8-2 14 6 4-9 13-10M259 63q6-2 10 5 3-6 9-7"/></svg>
