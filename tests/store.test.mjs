@@ -99,3 +99,9 @@ process.env.STRIPE_SECRET_KEY='sk_live_invalid'
 assert.throws(stripe,/test/)
 delete process.env.STRIPE_SECRET_KEY
 })
+test('free checkout',async()=>{
+const u=user('gift'),id=await create(u,{price:0})
+const p=order(id,'test@example.org')
+assert.equal(await buy(p),'/receipt/'+p.key)
+assert.ok(receipt(p.key))
+})
