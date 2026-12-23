@@ -121,3 +121,10 @@ const output=await assist(form({title:'Guide'}))
 assert.equal(output.source,'Local template')
 assert.match(output.copy,/Guide/)
 })
+test('AI draft',async t=>{
+process.env.OPENAI_API_KEY='mock'
+t.mock.method(globalThis,'fetch',async()=>Response.json({output:[{content:[{type:'output_text',text:'A short draft'}]}]}))
+const result=await assist(form({title:'Product'}))
+assert.equal(result.copy,'A short draft')
+delete process.env.OPENAI_API_KEY
+})
