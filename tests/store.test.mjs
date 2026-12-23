@@ -34,3 +34,17 @@ assert.throws(()=>filename({name:'photo.png',size:8388609}))
 assert.throws(()=>filename({name:'app.exe',size:1}))
 assert.equal(filename({name:'a/b.pdf',size:2}),'a_b.pdf')
 })
+const {order,listing,complete,receipt}=await import('../lib/orders.js')
+const {products,sales,stats}=await import('../lib/history.js')
+async function create(u,extra={}){
+await save(form({title:'Paper',description:'Sheets',price:'10',cover:0,file:new File(['original'],'test.txt'),state:'live',...extra}),u)
+return products(u.id,{})[0].id
+}
+test('drafts stay private',async()=>{
+const u=user('draft'),id=await create(u,{state:'draft'})
+assert.equal(listing(id),undefined)
+assert.throws(()=>order(id,'x@y.net'))
+assert.throws(()=>toggle(id,user('other')))
+toggle(id,u)
+assert.equal(listing(id).title,'Paper')
+})
