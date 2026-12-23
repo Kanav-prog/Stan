@@ -37,3 +37,16 @@ Copy .env.example to .env.local with `Copy-Item .env.example .env.local` in Powe
 | STRIPE_WEBHOOK_SECRET | Signing secret for the webhook endpoint or current CLI listener. |
 
 Keep credentials outside Git. Use separate storage for simulated and Stripe orders.
+
+## Stripe test mode
+
+Create the recurring price in your sandbox and enable the customer portal for cancellation. Use Stripe CLI in another terminal.
+
+```sh
+stripe login
+stripe listen --forward-to localhost:3000/api/webhook
+```
+
+Copy the listener signing secret into .env.local and restart. Test both product checkout and the Settings upgrade with Stripe test payment details. Check that unpaid orders remain inaccessible. A completed checkout returns to a receipt. Subscription changes reconcile against Stripe's active subscriptions.
+
+For a hosted sandbox register https://YOUR-DOMAIN/api/webhook and set its own signing secret. Subscribe to checkout.session.completed, checkout.session.async_payment_succeeded, customer.subscription.created, customer.subscription.updated and customer.subscription.deleted.
