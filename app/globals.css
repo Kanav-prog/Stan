@@ -34,3 +34,7 @@ header>div.row{gap:27px}
 .actions .btn{padding:19px 29px;font-size:18px;gap:18px}
 .under{border-bottom:1.5px solid}
 .pitch small{gap:6px;color:var(--muted);font-size:14px}
+.example{position:relative;height:590px}
+.scene{position:absolute;width:580px;height:590px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.blob{position:absolute;inset:37px 10px 8px;background:#dff2c2;border-radius:52% 48% 51% 49%;transform:rotate(-16deg)}
+.rays{position:absolute;right:44px;top:5px;width:65px}
