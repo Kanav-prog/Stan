@@ -94,3 +94,8 @@ assert.equal(receipt(p.key),undefined)
 fulfill(s)
 assert.ok(receipt(p.key))
 })
+test('reject live credentials',()=>{
+process.env.STRIPE_SECRET_KEY='sk_live_invalid'
+assert.throws(stripe,/test/)
+delete process.env.STRIPE_SECRET_KEY
+})
