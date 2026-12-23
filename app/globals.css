@@ -86,3 +86,15 @@ input::file-selector-button{color:#278656;font-weight:bold;margin-right:12px;cur
 .public .item{padding:16px}
 @media(max-width:1180px){.scene{transform:translate(-50%,-50%) scale(.85)}.hero{min-height:0;padding:30px 0 60px}.example{height:530px}}
 @media(max-width:1010px){.scene{transform:translate(-50%,-50%) scale(.71)}.pitch p{font-size:17px}.actions{gap:15px}.actions .btn{padding:16px 19px;font-size:16px}.example{height:460px}}
+@media(max-width:840px){
+.home nav{display:none}
+.hero{display:block;text-align:center;padding-top:38px}
+.pitch h1{font-size:clamp(50px,11vw,78px)}
+.pitch p,.tag{margin-inline:auto}
+.actions,.pitch small{justify-content:center}
+.example{margin-top:30px;height:520px}
+.scene{transform:translate(-50%,-50%) scale(.86)}
+header{min-height:74px}
+header>div.row{gap:14px}
+header .btn{padding:12px 16px}
+}
