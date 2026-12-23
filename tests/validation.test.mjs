@@ -20,3 +20,11 @@ f.set('title',' abc ')
 assert.equal(field(f,'title',3),'abc')
 assert.throws(()=>field(f,'title',2))
 })
+import {hash,matches} from '../lib/password.js'
+test('salted scrypt',async()=>{
+const password='long enough password'
+const encoded=await hash(password)
+assert.notEqual(await hash(password),encoded)
+assert.ok(await matches(password,encoded))
+assert.ok(!await matches('bad',encoded))
+})
