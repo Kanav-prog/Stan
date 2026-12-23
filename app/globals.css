@@ -29,3 +29,8 @@ header>div.row{gap:27px}
 .pitch h1{font-size:clamp(62px,6.6vw,92px);line-height:1.025;letter-spacing:-.072em;margin:24px 0 32px}
 .pitch em{font-family:Georgia,serif;font-weight:normal;font-size:1.13em;position:relative;color:#307b50;line-height:.95;letter-spacing:-.062em}
 .pitch em svg{position:absolute;width:104%;left:0;bottom:-5%;height:21%}
+.pitch p{max-width:446px;font-size:19px;letter-spacing:-.015em}
+.actions{margin:28px 0 16px;gap:26px}
+.actions .btn{padding:19px 29px;font-size:18px;gap:18px}
+.under{border-bottom:1.5px solid}
+.pitch small{gap:6px;color:var(--muted);font-size:14px}
