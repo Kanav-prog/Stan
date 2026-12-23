@@ -84,3 +84,5 @@ input::file-selector-button{color:#278656;font-weight:bold;margin-right:12px;cur
 .public .banner{height:clamp(160px,30vw,340px);background-position:50% 48%}
 .initial{display:grid;place-items:center;background:#194b39;color:white;font-size:40px;height:84px;text-transform:uppercase}
 .public .item{padding:16px}
+@media(max-width:1180px){.scene{transform:translate(-50%,-50%) scale(.85)}.hero{min-height:0;padding:30px 0 60px}.example{height:530px}}
+@media(max-width:1010px){.scene{transform:translate(-50%,-50%) scale(.71)}.pitch p{font-size:17px}.actions{gap:15px}.actions .btn{padding:16px 19px;font-size:16px}.example{height:460px}}
