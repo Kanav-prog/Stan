@@ -4,15 +4,38 @@
 
 ## Run locally
 
-Install Node.js 24 and Git. Extract the complete archive, including the hidden .git folder. In Antigravity open the Stan directory containing package.json. Use its terminal.
+## Getting Started
 
-```powershell
+### Prerequisites
+
+- Node.js 24
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Kanav-prog/Stan.git
+cd Stan
+```
+
+### 2. Install dependencies
+
+```bash
 npm ci
+```
+
+### 3. Start the local demo
+
+```bash
 npm run demo
 ```
 
-Open http://127.0.0.1:3000. This command uses data/demo, runs on loopback and simulates purchases and plan changes. No account, keys or real charges are required to start the server. Use a fresh test email when signing up. Stop with Ctrl+C before switching modes.
+Open http://127.0.0.1:3000 in your browser.
 
+The demo uses local SQLite storage and simulates purchases and subscription changes. No external API keys or real payments are required.
+
+Use a fresh test email when registering. Press Ctrl+C to stop the server.
 ## Try a sale
 
 1. Create a store, then choose Add product. Upload a small TXT, PDF, ZIP, PNG, JPG, MP3 or CSV up to 8 MiB. Add a title and notes, try the template and set a price such as $9.
@@ -55,7 +78,7 @@ For a hosted sandbox register https://YOUR-DOMAIN/api/webhook and set its own si
 
 Run `npm test` and `npm run build`. For a production-mode smoke test run `npm start` after building. Tests use temporary storage and mocked provider data.
 
-The packaged Git history was assembled in small implementation commits under a builder identity. To publish to Kanav-prog/Stan, sign in to Git for Windows using Git Credential Manager or run `gh auth login` and `gh auth setup-git`. From the extracted project run `npm run github`. The script checks main, origin and at least 150 commits. It merges the existing # Stan README-only starter, pushes without force and compares both tips. If the remote has other work it stops for review. Run `git rev-list --count HEAD` to check the count.
+
 
 ## Deploy a hosted test instance
 
